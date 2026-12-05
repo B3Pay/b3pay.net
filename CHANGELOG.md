@@ -6,6 +6,11 @@ The site is not versioned; changes are listed by the date they merged.
 
 ### Fixed
 
+- The header at tablet widths (50rem to 64rem): the search box had no room
+  beside the section links, so its "Search" label and shortcut spilled over
+  the GitHub and theme icons. There search is now a square icon button, the
+  links sit a little closer, and the GitHub link is left to the footer.
+
 - The coverage tracker's draft previews: 29 contracts showed a call that
   was sent on another chain, or to another deployment of the same draft,
   linked to their own chain's explorer, where it does not exist (Aero's
