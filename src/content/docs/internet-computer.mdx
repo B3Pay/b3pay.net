@@ -9,6 +9,10 @@ hero:
 
 import ModuleCards from "../../components/site/ModuleCards.astro";
 
-<ModuleCards group="internet-computer" />
+{/* Meant is left out: it is EVM-first now (see src/components/home/InternetComputer.astro). */}
+
+<ModuleCards group="internet-computer" exclude={["meant"]} />
 
 B3Forge also runs on the Internet Computer today, in beta: see [B3Forge](/forge/).
+
+[Meant](/meant/) is a terms guard for an AI agent's EVM signing key. Candid profiles and the Rust compiler for Internet Computer interfaces are part of it.
