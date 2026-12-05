@@ -122,3 +122,12 @@
 .sl-link-card {
   border-radius: var(--radius-md);
 }
+
+/* Calls to action at the end of a product page, as the hero gives them. */
+.sl-markdown-content .cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem;
+  align-items: center;
+  margin-top: 3rem;
+}

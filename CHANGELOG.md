@@ -16,6 +16,17 @@ The site is not versioned; changes are listed by the date they merged.
 
 ### Added
 
+- A product page for Meant, at `/meant/`: a terms guard in front of an AI
+  agent's EVM signing key. It gives the problem, how the guard works (Read,
+  Describe, Confirm, Guard), the codes it refuses with, the proof (a live
+  x402 payment on Base Sepolia, the offline demo, the npm packages), the
+  install line and the demo command, Meant's README quick start, and what the
+  guard does not do. It links to Meant's docs under `/docs/meant/`, which
+  Meant's repository publishes, and copies nothing from them. Meant is in the
+  header, the mobile menu, the footer's EVM and Docs columns, and the home
+  page's "What we do" section, and its page has its own link preview card,
+  `public/og-meant.png`, drawn by `npm run brand:images` from Meant's lockup.
+
 - The Clear Signing playground, at `/clear-signing/playground/`: paste a
   transaction hash, or a contract's address and calldata, on Ethereum, Base,
   Arbitrum One or OP Mainnet, and see the raw call beside what a wallet that
