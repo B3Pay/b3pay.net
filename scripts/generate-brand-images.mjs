@@ -6,6 +6,7 @@
  *   public/icon-512.png           512×512   the app icon, rounded
  *   public/icon-maskable-512.png  512×512   the app icon, square, for maskable use
  *   public/og.png                 1280×640  the dark lockup, for link previews
+ *   public/og-meant.png           1280×640  Meant's dark lockup, for the Meant page's previews
  *
  *     npm run brand:images
  *
@@ -18,7 +19,8 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { Resvg } from "@resvg/resvg-js";
 
-const PUBLIC = join(dirname(fileURLToPath(import.meta.url)), "..", "public");
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+const PUBLIC = join(ROOT, "public");
 const SURFACE = "#121110"; // --surface, dark (src/styles/tokens.css)
 const BRAND = "#f0b35a"; // --brand, dark
 
@@ -37,21 +39,29 @@ async function main() {
   if (!/rx="22"/.test(icon)) throw new Error("brand/b3pay-app-icon.svg: expected its tile to have rx=\"22\"; update this script with the new shape");
   const square = icon.replace(/rx="22"/, 'rx="0"');
 
-  // The lockup's own box is 193×48; at 720 wide it fills the card's middle.
-  const width = 720;
-  const height = Math.round((width * 48) / 193);
-  const card = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640">
+  // Meant's lockup is copied from B3Pay/Meant (website/assets/), with its light twin.
+  const meant = await readFile(join(ROOT, "src/assets/meant-lockup-dark.svg"), "utf8");
+
+  // A lockup centred on the dark surface, over a short brand bar. The B3Pay
+  // lockup's own box is 193×48, Meant's 194×48; at 720 wide either fills the
+  // card's middle.
+  const card = (svg, box) => {
+    const width = 720;
+    const height = Math.round((width * box.height) / box.width);
+    return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1280 640" width="1280" height="640">
   <rect width="1280" height="640" fill="${SURFACE}"/>
-  ${place(lockup, { x: (1280 - width) / 2, y: (640 - height) / 2, width, height })}
+  ${place(svg, { x: (1280 - width) / 2, y: (640 - height) / 2, width, height })}
   <rect x="${(1280 - 96) / 2}" y="${(640 + height) / 2 + 56}" width="96" height="6" rx="3" fill="${BRAND}"/>
 </svg>`;
+  };
 
   const outputs = [
     ["apple-touch-icon.png", render(square, 180)],
     ["icon-192.png", render(icon, 192)],
     ["icon-512.png", render(icon, 512)],
     ["icon-maskable-512.png", render(square, 512)],
-    ["og.png", render(card, 1280)],
+    ["og.png", render(card(lockup, { width: 193, height: 48 }), 1280)],
+    ["og-meant.png", render(card(meant, { width: 194, height: 48 }), 1280)],
   ];
   for (const [name, png] of outputs) {
     await writeFile(join(PUBLIC, name), png);

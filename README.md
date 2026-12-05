@@ -7,8 +7,8 @@ docs each repository publishes. Built with [Astro](https://astro.build) and
 
 ```
 src/content/docs/   the site's own pages: home, Clear Signing with its coverage
-                    tracker and playground, Toolkit, B3Forge, Internet Computer,
-                    About, Contact, and /docs/
+                    tracker and playground, Toolkit, Meant, B3Forge, Internet
+                    Computer, About, Contact, and /docs/
 src/components/     the header, footer, cards and form, Starlight overrides, the
                     home page's hero and sections (home/), the Clear Signing
                     page's hero (clear-signing/), the coverage tracker's
@@ -42,7 +42,7 @@ npm test                 # module rules, archive safety, the checkers themselves
 npm run typecheck        # astro check, and the API function
 npm run check:links      # every link in dist/ reaches a page, a file or the API
 npm run check:redirects  # every old address ends where it should
-npm run brand:images     # redraw the icons and the link preview card
+npm run brand:images     # redraw the icons and the link preview cards
 ```
 
 The first sync downloads the modules the registry pins from GitHub; later runs

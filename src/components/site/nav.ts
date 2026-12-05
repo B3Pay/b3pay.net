@@ -11,6 +11,7 @@ export interface NavLink {
 export const PRIMARY: NavLink[] = [
   { label: "Clear Signing", href: "/clear-signing/" },
   { label: "Toolkit", href: "/toolkit/" },
+  { label: "Meant", href: "/meant/" },
   { label: "B3Forge", href: "/forge/" },
   { label: "Docs", href: "/docs/" },
   { label: "About", href: "/about/" },
@@ -31,6 +32,7 @@ export const FOOTER: { label: string; links: NavLink[] }[] = [
       { label: "Coverage tracker", href: "/clear-signing/coverage/" },
       { label: "Playground", href: "/clear-signing/playground/" },
       { label: "Toolkit", href: "/toolkit/" },
+      { label: "Meant", href: "/meant/" },
       { label: "B3Forge", href: "/forge/" },
     ],
   },
@@ -39,6 +41,7 @@ export const FOOTER: { label: string; links: NavLink[] }[] = [
     links: [
       { label: "All docs", href: "/docs/" },
       { label: "Clear Signing", href: "/docs/clear-signing/" },
+      { label: "Meant", href: "/docs/meant/" },
       { label: "B3Forge", href: "/docs/b3forge/" },
     ],
   },
@@ -47,7 +50,6 @@ export const FOOTER: { label: string; links: NavLink[] }[] = [
     links: [
       { label: "All products", href: "/internet-computer/" },
       { label: "IC Reactor", href: "/docs/ic-reactor/" },
-      { label: "Meant", href: "/docs/meant/" },
       { label: "B3Note", href: "/docs/b3note/" },
     ],
   },

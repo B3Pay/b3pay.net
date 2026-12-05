@@ -128,6 +128,37 @@ const pathname = Astro.url.pathname;
     }
   }
 
+  /*
+   * A tablet-width screen shows the section links but has no room for the
+   * whole search box beside them: below 64rem, its "Search" and shortcut
+   * would spill over the icons to its right. There search is a square icon
+   * button, the links sit closer, and the GitHub link waits for the footer.
+   */
+  @media (min-width: 50rem) and (max-width: 63.99rem) {
+    .primary {
+      gap: 1rem;
+      margin-inline-start: 0.5rem;
+    }
+    .search {
+      flex: 0 0 auto;
+      margin-inline-start: auto;
+    }
+    .search :global(site-search) {
+      width: auto;
+    }
+    .search :global(button[data-open-modal]) {
+      justify-content: center;
+      width: 2.5rem;
+      padding: 0;
+    }
+    .search :global(button[data-open-modal] > :is(span, kbd)) {
+      display: none;
+    }
+    .right-group .social-icons {
+      display: none;
+    }
+  }
+
   .right-group,
   .social-icons {
     gap: 1rem;

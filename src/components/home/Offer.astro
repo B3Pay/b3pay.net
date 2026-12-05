@@ -1,8 +1,8 @@
 ---
 /**
  * FIG. 03: what we do. The Clear Signing service is the big card, with its
- * five steps on a line that fills as the card scrolls in; the toolkit and
- * B3Forge sit beside it with their state.
+ * five steps on a line that fills as the card scrolls in; Meant, the toolkit
+ * and B3Forge sit beside it with their state.
  */
 import { LinkButton } from "@astrojs/starlight/components";
 import Section from "./Section.astro";
@@ -34,6 +34,17 @@ const STEPS = ["Scope", "Descriptors", "Tests on real calldata", "Submission", "
         </ol>
       </div>
       <LinkButton href="/clear-signing/" icon="right-arrow">Get your contracts clear-signed</LinkButton>
+    </article>
+
+    <article class="product rise">
+      <div class="product-head">
+        <h3><a href="/meant/">Meant</a></h3>
+        <Status state="beta">Pre-1.0</Status>
+      </div>
+      <p>
+        A terms guard in front of an AI agent's EVM signing key: it signs only EIP-712 requests that fit the terms the
+        owner confirmed, and refuses the rest before signing.
+      </p>
     </article>
 
     <article class="product rise">
@@ -70,10 +81,10 @@ const STEPS = ["Scope", "Descriptors", "Tests on real calldata", "Submission", "
   @media (min-width: 64rem) {
     .offer {
       grid-template-columns: minmax(0, 1.75fr) minmax(0, 1fr);
-      grid-template-rows: auto auto;
+      grid-template-rows: auto auto auto;
     }
     .service {
-      grid-row: span 2;
+      grid-row: span 3;
     }
   }
 
