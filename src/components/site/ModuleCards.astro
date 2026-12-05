@@ -12,6 +12,8 @@ interface Props {
   group?: "evm" | "internet-computer";
   /** Heading level for the group titles; omit to leave the titles out. */
   headings?: "h2" | "h3";
+  /** Module ids to leave out of this list. */
+  exclude?: string[];
 }
 
 const GROUPS = [
@@ -28,10 +30,10 @@ const STATUS: Record<string, { text: string; variant: "success" | "caution" | "n
 
 const LINK_LABELS: Record<string, string> = { app: "Open the app", repository: "Source", package: "Package" };
 
-const { group, headings } = Astro.props;
+const { group, headings, exclude = [] } = Astro.props;
 const Heading = headings ?? "h2";
 const groups = GROUPS.filter((g) => !group || g.id === group)
-  .map((g) => ({ ...g, modules: navigation.modules.filter((module) => module.group === g.id) }))
+  .map((g) => ({ ...g, modules: navigation.modules.filter((module) => module.group === g.id && !exclude.includes(module.id)) }))
   .filter((g) => g.modules.length > 0);
 ---
 

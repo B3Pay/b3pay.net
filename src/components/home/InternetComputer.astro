@@ -2,6 +2,9 @@
 /**
  * FIG. 04: the Internet Computer products, as the module cards the docs list
  * them with (src/generated/modules.json), so a module added there shows here.
+ * Meant is left out: it is EVM-first now, with its own page (/meant/) and a
+ * card in FIG. 03, and Candid support is one part of it. Its module manifest,
+ * which B3Pay/Meant publishes, still files it under the Internet Computer.
  */
 import ModuleCards from "../site/ModuleCards.astro";
 import Section from "./Section.astro";
@@ -15,6 +18,6 @@ import Section from "./Section.astro";
     </p>
   </Fragment>
   <div class="rise">
-    <ModuleCards group="internet-computer" />
+    <ModuleCards group="internet-computer" exclude={["meant"]} />
   </div>
 </Section>

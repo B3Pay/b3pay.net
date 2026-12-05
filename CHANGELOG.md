@@ -4,6 +4,22 @@ The site is not versioned; changes are listed by the date they merged.
 
 ## Unreleased
 
+### Changed
+
+- Meant tells one story: the home page's Internet Computer section and
+  `/internet-computer/` no longer list it with its old Candid-only text
+  (`ModuleCards` takes an `exclude` list), `/internet-computer/` and the
+  about page say what it is now and link to `/meant/`. Meant's own module
+  manifest, which lists it under the Internet Computer in `/docs/` and the
+  docs sidebar, is changed in B3Pay/Meant.
+- Meant's link preview card, `public/og-meant.png`, now carries the tagline
+  "What you meant is what runs." and "A terms guard for an AI agent's signing
+  key." under the lockup. `npm run brand:images` sets the text in Schibsted
+  Grotesk from `scripts/fonts/` (static instances of the site's own font,
+  with its license and how they were made).
+- The Meant page's hero leads with "Try the demo", which jumps to "Try it";
+  "Read the docs" is the secondary button.
+
 ### Fixed
 
 - The header at tablet widths (50rem to 64rem): the search box had no room
